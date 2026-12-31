@@ -186,6 +186,26 @@ if uploaded_file is not None:
             clean_reason = str(reason).strip()
             if clean_reason:
                 st.markdown(f"- {clean_reason}")
+        
+        # ============================================================
+        # DYNAMIC ANALYSIS (if available)
+        # ============================================================
+        if result.get('dynamic_used'):
+            st.markdown("---")
+            st.markdown("### Dynamic Analysis")
+            
+            dynamic_score = result.get('dynamic_score', 0)
+            dynamic_indicators = result.get('dynamic_indicators', [])
+            
+            if dynamic_score > 0:
+                st.warning(f"**Behavior Score:** {dynamic_score}/100")
+            else:
+                st.success(f"**Behavior Score:** {dynamic_score}/100")
+            
+            if dynamic_indicators:
+                st.markdown("**Behavior Indicators:**")
+                for ind in dynamic_indicators:
+                    st.markdown(f"- {ind}")
 
 
 # ============================================================
